@@ -1,0 +1,29 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix pgm: <urn:progmap:working:> .
+
+# ProgMap SHACL Validation Specification — generation scaffold, not production shapes.
+# The namespace is provisional. Replace only after formal namespace approval.
+#
+# IMPORTANT: The current registry input does not provide a complete class-to-property
+# matrix or approved datatype/node-kind/cardinality/range decisions. Consequently,
+# this file intentionally contains no invented sh:NodeShape or sh:PropertyShape rules.
+#
+# Generation contract for each approved class:
+#   pgm:shape/<ClassName> a sh:NodeShape ;
+#       sh:targetClass pgm:class/<ClassName> ;
+#       sh:property [
+#           sh:path pgm:property/<CanonicalProvisionalPropertyID> ;
+#           sh:minCount <approved integer, if any> ;
+#           sh:maxCount <approved integer, if any> ;
+#           sh:datatype <approved XSD/RDF datatype, if literal> ;
+#           sh:nodeKind <approved SHACL node kind> ;
+#           sh:class <approved target class, if resource-valued> ;
+#           sh:in ( <approved vocabulary members> ) ;
+#       ] .
+#
+# Cross-property constraints must be added only after the business rule and its
+# applicability scope have been approved. Validation severity (Violation/Warning/Info)
+# must be specified per rule. SHACL conformance is structural; it is not factual
+# verification, evidence authentication, accreditation, licensing or legal recognition.
